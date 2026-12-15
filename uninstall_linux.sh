@@ -9,4 +9,5 @@ fi
 
 rm -f "$HOME/.local/share/applications/pdf-to-word.desktop"
 rm -f "$HOME/.local/share/nautilus/scripts/Convert to Word"
+rm -f "$HOME/.local/share/nautilus/scripts/Convert to Word (Exact Format)"
 echo "Uninstalled PDF to Word Linux integration."

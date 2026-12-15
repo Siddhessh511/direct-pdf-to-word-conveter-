@@ -23,10 +23,10 @@ A fast, 100% offline, cross-platform (**Windows & Linux**) tool that converts PD
 2. The setup script automatically:
    - Creates `.venv` and installs Python dependencies from `requirements.txt`.
    - Compiles the native floating progress popup (`ProgressPopup.exe` from `ProgressPopup.cs`).
-   - Adds **Convert to Word** to your `.pdf` right-click menu.
+   - Adds **Convert to Word (Exact Format)** to your `.pdf` right-click menu.
    - Enables the persistent local worker at sign-in (`HKCU\...\Run\PdfToWordWorker`) and starts it immediately.
 3. **How to use:**
-   - **Right-click any `.pdf`** -> *Show more options* (or `Shift + Right-click`) -> **Convert to Word**.
+   - **Right-click any `.pdf`** -> *Show more options* (or `Shift + Right-click`) -> **Convert to Word (Exact Format)**.
    - A floating progress card appears (no CMD flash), saves the `.docx` to `Desktop\word`, closes automatically, and opens File Explorer to your file.
 
 To uninstall Windows integration & stop the background worker: double-click **`uninstall_windows.bat`**.
@@ -47,7 +47,7 @@ chmod +x setup_linux.sh uninstall_linux.sh start_web.sh
 
 What `setup_linux.sh` does:
 1. Creates `.venv` and installs `requirements.txt`.
-2. Installs **Convert to Word** into `~/.local/share/applications/pdf-to-word.desktop` and Nautilus right-click scripts (`~/.local/share/nautilus/scripts/Convert to Word`).
+2. Installs **Convert to Word (Exact Format)** into `~/.local/share/applications/pdf-to-word.desktop` and Nautilus right-click scripts (`~/.local/share/nautilus/scripts/Convert to Word (Exact Format)`).
 3. Enables and starts a persistent `systemd --user` service (`pdf-to-word-worker.service` with `Restart=always`) so the worker runs automatically at login until PC shutdown.
 
 To uninstall Linux integration & stop the service: run `./uninstall_linux.sh`.

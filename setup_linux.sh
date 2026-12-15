@@ -33,7 +33,7 @@ mkdir -p "$APP_DIR"
 cat > "$APP_DIR/pdf-to-word.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Convert to Word
+Name=Convert to Word (Exact Format)
 Comment=Convert PDF to exact-layout editable Word (.docx)
 Exec=$PROJECT_DIR/.venv/bin/python $PROJECT_DIR/desktop_convert.py %F
 MimeType=application/pdf;
@@ -46,7 +46,8 @@ command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$
 
 NAUTILUS_SCRIPTS="$HOME/.local/share/nautilus/scripts"
 mkdir -p "$NAUTILUS_SCRIPTS"
-cat > "$NAUTILUS_SCRIPTS/Convert to Word" <<EOF
+rm -f "$NAUTILUS_SCRIPTS/Convert to Word"
+cat > "$NAUTILUS_SCRIPTS/Convert to Word (Exact Format)" <<EOF
 #!/usr/bin/env bash
 exec "$PROJECT_DIR/.venv/bin/python" "$PROJECT_DIR/desktop_convert.py" "\$@"
 EOF

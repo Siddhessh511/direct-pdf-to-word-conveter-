@@ -37,7 +37,7 @@ if (-not (Test-Path $csc)) {
     /reference:"$wpfDir\System.Xaml.dll" `
     "$(Join-Path $projectDir 'ProgressPopup.cs')"
 
-Write-Host "[4/5] Registering Windows right-click menu ('Convert to Word')..."
+Write-Host "[4/5] Registering Windows right-click menu ('Convert to Word (Exact Format)')..."
 $desktopDir = [Environment]::GetFolderPath("Desktop")
 $wordDir = Join-Path $desktopDir "word"
 if (-not (Test-Path $wordDir)) {
@@ -55,7 +55,7 @@ $cmdKey = Join-Path $baseKey "command"
 $launcherScript = Join-Path $projectDir "desktop_convert.py"
 New-Item -Path $baseKey -Force | Out-Null
 New-Item -Path $cmdKey -Force | Out-Null
-Set-ItemProperty -Path $baseKey -Name "(Default)" -Value "Convert to Word"
+Set-ItemProperty -Path $baseKey -Name "(Default)" -Value "Convert to Word (Exact Format)"
 if (Test-Path $wordExe) {
     Set-ItemProperty -Path $baseKey -Name "Icon" -Value "`"$wordExe`",0"
 }
@@ -75,4 +75,4 @@ foreach ($pidVal in $existing) {
 Start-Process -FilePath $venvPythonw -ArgumentList "`"$workerScript`"" -WorkingDirectory $projectDir -WindowStyle Hidden
 
 Write-Host ""
-Write-Host "Setup complete! Right-click any .pdf -> Show more options -> Convert to Word." -ForegroundColor Green
+Write-Host "Setup complete! Right-click any .pdf -> Show more options -> Convert to Word (Exact Format)." -ForegroundColor Green
