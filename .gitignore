@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+jobs/
+ProgressPopup.exe
+*.log
+.DS_Store
