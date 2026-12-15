@@ -10,8 +10,8 @@ import json
 import socketserver
 import threading
 
-# Pre-import heavy modules once so conversions execute immediately.
-import exact_editable  # noqa: F401
+# Pre-import converter module once so conversions execute immediately.
+import converter  # noqa: F401
 from converter import convert_pdf_to_docx
 from security import (
     MAX_WORKER_REQUEST_BYTES,
@@ -23,7 +23,7 @@ from security import (
 
 HOST = "127.0.0.1"
 PORT = 8764
-WORKER_VERSION = 3
+WORKER_VERSION = 4
 
 _convert_lock = threading.Lock()
 _server_ref: socketserver.TCPServer | None = None
@@ -93,7 +93,7 @@ class _ConvertHandler(socketserver.StreamRequestHandler):
                     "version": WORKER_VERSION,
                     "output_docx": str(res.output_docx),
                     "elapsed": res.elapsed_seconds,
-                    "used_ocr": res.used_ocr,
+                    "engine": res.engine,
                 }
             )
         except Exception as exc:

@@ -312,7 +312,7 @@ def main(argv: list[str] | None = None) -> int:
 
     first_name = selected_pdfs[0].name if len(selected_pdfs) == 1 else f"{len(selected_pdfs)} PDF files"
     popup = _PopupClient(first_name, enabled=(not args.no_ui))
-    popup.send_wpf("STATUS|Converting locally (exact formatting)...")
+    popup.set_progress(-1, "Converting into editable Word document...")
 
     outputs: list[Path] = []
     errors: list[str] = []
@@ -333,6 +333,9 @@ def main(argv: list[str] | None = None) -> int:
 
         def _update_progress(done: int, total: int) -> None:
             if total <= 0:
+                return
+            if done <= 0:
+                popup.set_progress(-1, f"Converting {total} page(s) into editable Word document...")
                 return
             frac = (idx + (done / total)) / total_files
             pct = min(95, 5 + int(round(frac * 90)))

@@ -20,13 +20,6 @@ echo "[2/4] Installing Python dependencies..."
 .venv/bin/python -m pip install --upgrade pip --quiet
 .venv/bin/python -m pip install -r requirements.txt
 
-if ! command -v tesseract >/dev/null 2>&1; then
-  echo "[Note] 'tesseract' not found. Digital PDFs work right away; for scanned PDF OCR install:"
-  echo "       Ubuntu/Debian: sudo apt install tesseract-ocr"
-  echo "       Fedora:        sudo dnf install tesseract"
-  echo "       Arch:          sudo pacman -S tesseract"
-fi
-
 echo "[3/4] Installing desktop launcher & file-manager right-click action..."
 APP_DIR="$HOME/.local/share/applications"
 mkdir -p "$APP_DIR"

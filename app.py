@@ -208,7 +208,7 @@ async def convert_endpoint(
                         "filename": original_display,
                         "output_name": conv.output_docx.name,
                         "status": "ok",
-                        "used_ocr": conv.used_ocr,
+                        "engine": conv.engine,
                         "total_pages": conv.total_pages,
                         "converted_pages": conv.converted_pages,
                         "elapsed_seconds": conv.elapsed_seconds,

@@ -1,23 +1,23 @@
-# Local PDF to Word Converter (Exact Formatting + Editable Text + OCR)
+# Local PDF to Word Converter (Editable Whole Document)
 
-A fast, 100% offline, cross-platform (**Windows & Linux**) tool that converts PDFs into **editable Microsoft Word (`.docx`) files** while preserving the **exact visual formatting, images, tables, borders, and coordinates** of the original PDF.
+A fast, 100% offline, cross-platform (**Windows & Linux**) tool that converts PDFs into **genuine, fully editable Microsoft Word (`.docx`) documents** — with real flowing paragraphs, headings, editable Word tables, and embedded images.
 
 - **Zero cloud uploads:** Everything runs locally on your PC.
-- **Exact layout + editable text:** Keeps background graphics, shaded boxes, tables, and embedded images locked in exact position, with transparent editable Word textboxes placed on top.
-- **Automatic local OCR:** Detects scanned/image-only pages (including pre-OCR'd `alpha=0` PDFs) and runs local OCR automatically (built-in **Windows OCR** on Windows; **Tesseract OCR** on Linux).
-- **Large PDF ready:** Tested on 150-page, ~90 MB PDFs with chunked streaming and multi-core encoding.
-- **Always-ready background worker:** Starts automatically with your PC and stays running in the background until shutdown so right-click conversions stay fast.
+- **Whole-document editability:** Select all (`Ctrl+A`), edit paragraphs naturally, edit table cells, and resize/move images like any native Word file.
+- **Native Microsoft Word engine on Windows:** Uses your installed Microsoft Word silently via a persistent background worker (including Word's built-in OCR on scanned PDFs).
+- **Linux / no-Word fallback:** Uses `pdf2docx` automatically on Linux or Windows PCs without Microsoft Word installed.
+- **Always-ready background worker:** Starts automatically with your PC and stays running until shutdown so right-click conversions stay fast.
 
 ---
 
 ## Quick Setup (Download ZIP — No Git Required)
 
-1. On this GitHub repository page, click the green **`<> Code`** button and choose **`Download ZIP`** (or download the latest ZIP from **Releases**).
+1. On this GitHub repository page, click the green **`<> Code`** button and choose **`Download ZIP`**.
 2. **Extract** the downloaded ZIP folder anywhere on your computer (for example, `Documents\pdfconveter`).
 3. Follow the Windows or Linux setup steps below inside the extracted folder.
 
 ### Windows Setup (Windows 10 / 11)
-**Prerequisites:** [Python 3.10+](https://www.python.org/downloads/) (checked into PATH or `py` launcher).
+**Prerequisites:** [Python 3.10+](https://www.python.org/downloads/) (checked into PATH or `py` launcher) and Microsoft Word (recommended for best layout fidelity & scanned PDF OCR; falls back to `pdf2docx` if Word is not installed).
 
 1. Double-click **`setup_windows.bat`** (or run `powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1`).
 2. The setup script automatically:
@@ -34,11 +34,11 @@ To uninstall Windows integration & stop the background worker: double-click **`u
 ---
 
 ### Linux Setup (Ubuntu / Debian / Fedora / Arch)
-**Prerequisites:** Python 3.10+ (`python3-venv`), and optionally `tesseract-ocr` for scanned PDFs and `zenity` for the desktop progress bar.
+**Prerequisites:** Python 3.10+ (`python3-venv`), and optionally `zenity` for the desktop progress bar.
 
 ```bash
-# Optional (for scanned PDF OCR + progress bar on Ubuntu/Debian):
-sudo apt update && sudo apt install -y python3-venv tesseract-ocr zenity
+# Optional (for desktop progress UI on Ubuntu/Debian):
+sudo apt update && sudo apt install -y python3-venv zenity
 
 # Run one-time setup:
 chmod +x setup_linux.sh uninstall_linux.sh start_web.sh
@@ -62,7 +62,7 @@ To uninstall Linux integration & stop the service: run `./uninstall_linux.sh`.
 - Opens `http://127.0.0.1:8765` in your browser for single or batch PDF uploads, optional page ranges, and `.docx` / `.zip` downloads.
 
 ### Drag & Drop onto `drop_pdf_here.bat` (Windows)
-Drag one or more `.pdf` files onto `drop_pdf_here.bat` to save `.docx` files right next to the original PDFs.
+Drag one or more `.pdf` files onto `drop_pdf_here.bat` (or double-click it to pick PDFs) to save `.docx` files right next to the original PDFs.
 
 ### Command Line (CLI)
 ```bash
@@ -81,5 +81,5 @@ python converter.py ./my_pdfs --out ./word_docs
 ## Security Design
 - **100% local & offline:** No external API calls, telemetry, or cloud uploads. Web UI binds strictly to `127.0.0.1`.
 - **Authenticated local worker:** `worker.py` binds only to `127.0.0.1:8764`, caps request payloads (`16 KB`), and verifies a per-user 256-bit random secret token stored with owner-only permissions (`0600` on Linux, `%LOCALAPPDATA%\PdfToWordConverter\worker.token` on Windows) using constant-time comparison (`hmac.compare_digest`).
-- **Input & resource validation:** Enforces `%PDF-` magic-byte header checks, `150 MB` max file size, `500` max pages, `25 MP` per-page render cap (prevents decompression/pixel-bomb PDFs), filename sanitization, and full XML character/attribute escaping.
-- **Hardened Web UI headers:** Sets strict `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and `Cache-Control: no-store`, and disables OpenAPI/Swagger endpoints in production.
+- **Input & resource validation:** Enforces `%PDF-` magic-byte header checks, `150 MB` max file size, `500` max pages, and filename sanitization.
+- **Hardened Web UI headers:** Sets strict `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and `Cache-Control: no-store`, and disables OpenAPI/Swagger endpoints.

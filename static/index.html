@@ -278,7 +278,7 @@
   <main class="container">
     <header>
       <h1>PDF to Word Converter</h1>
-      <p class="subtitle">100% local &amp; offline exact-formatting conversion with editable text and automatic OCR.</p>
+      <p class="subtitle">100% local &amp; offline whole-document PDF-to-Word conversion (real paragraphs, tables &amp; images).</p>
     </header>
 
     <section class="card">
@@ -492,8 +492,7 @@
           sub.className = "item-sub";
 
           if (item.status === "ok") {
-            const ocrTag = item.used_ocr ? " · OCR applied" : "";
-            let details = `${item.converted_pages}/${item.total_pages} pages · ${formatSize(item.size_bytes)} · ${item.elapsed_seconds}s${ocrTag}`;
+            let details = `${item.converted_pages}/${item.total_pages} pages · ${formatSize(item.size_bytes)} · ${item.elapsed_seconds}s`;
             sub.classList.add("ok-text");
             sub.textContent = details;
 
