@@ -26,6 +26,7 @@ from typing import Callable, Optional
 import pymupdf
 
 from security import MAX_PAGES_PER_DOC, validate_docx_output_path, validate_pdf_path
+from style_sync import sync_docx_styles_from_pdf
 
 BASE_DIR = Path(__file__).resolve().parent
 WORD_SCRIPT = BASE_DIR / "word_convert.ps1"
@@ -209,6 +210,8 @@ def convert_pdf_to_docx(
     else:
         engine_used = "pdf2docx"
         _convert_with_pdf2docx(src, dst, start_idx, end_idx)
+
+    sync_docx_styles_from_pdf(src, dst, start_idx, end_idx)
 
     if progress_cb is not None:
         progress_cb(converted_pages, converted_pages)
